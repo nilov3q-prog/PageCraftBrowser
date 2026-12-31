@@ -61,6 +61,7 @@ async function createWindow() {
       nodeIntegration: false,
       contextIsolation: true,
       webviewTag: true,
+      devTools: false,
     },
   });
 

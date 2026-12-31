@@ -24,6 +24,26 @@ jobs:
       - name: Build web app
         run: npx vite build
 
+      - name: Obfuscate built JavaScript bundle
+        shell: bash
+        run: |
+          npm install --no-save javascript-obfuscator --legacy-peer-deps
+          find dist -name "*.map" -delete
+          if [ -d "dist/assets" ]; then
+            npx javascript-obfuscator dist/assets \
+              --output dist/assets \
+              --compact true \
+              --identifier-names-generator hexadecimal \
+              --rename-globals false \
+              --string-array true \
+              --string-array-encoding base64 \
+              --string-array-threshold 0.75 \
+              --control-flow-flattening false \
+              --dead-code-injection false \
+              --self-defending false \
+              --source-map false
+          fi
+
       - name: Install Electron packager
         run: npm install -D electron electron-builder --legacy-peer-deps
 
@@ -41,6 +61,7 @@ jobs:
             pkg.build = {
               appId: 'app.pagecraft.browser',
               productName: 'PageCraft',
+              asar: true,
               files: ['dist/**/*', 'electron/**/*', 'public/pwa-512x512.png'],
               directories: { output: 'release' },
               win: {
@@ -88,6 +109,25 @@ jobs:
 
       - name: Build web app
         run: npx vite build
+
+      - name: Obfuscate built JavaScript bundle
+        run: |
+          npm install --no-save javascript-obfuscator --legacy-peer-deps
+          find dist -name "*.map" -delete
+          if [ -d "dist/assets" ]; then
+            npx javascript-obfuscator dist/assets \
+              --output dist/assets \
+              --compact true \
+              --identifier-names-generator hexadecimal \
+              --rename-globals false \
+              --string-array true \
+              --string-array-encoding base64 \
+              --string-array-threshold 0.75 \
+              --control-flow-flattening false \
+              --dead-code-injection false \
+              --self-defending false \
+              --source-map false
+          fi
 
       - name: Install Capacitor and add Android project
         run: |
