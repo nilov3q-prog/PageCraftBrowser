@@ -1,0 +1,6 @@
+{
+  "name": "Atlas",
+  "description": "Przeglądarka osobistego internetu z wbudowanym wizualnym edytorem do uproszczonego tworzenia i publikowania stron WWW.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
